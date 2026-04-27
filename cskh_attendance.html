@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8">
+  <title>CSKH Attendance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cskh.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="left">
+      <i class="fa-solid fa-user-check logo-icon"></i>
+      <div>
+        <h2>Smart Attendance</h2>
+        <p>Cơ sở: 103 -105 Hàm Nghi, Đà Nẵng</p>
+      </div>
+    </div>
+
+    <div id="notify" class="notify"></div>
+
+    <div class="right">
+      <!-- AVATAR -->
+      <div class="avatar-box" onclick="toggleMenu()">
+        <i class="fa-solid fa-user-circle avatar"></i>
+        <div class="dropdown" id="dropdownMenu">
+          <p id="userEmail"></p> <!-- Hiển thị email người dùng -->
+          <p>Vai trò: CSKH</p>
+          <p class="link">Thay đổi mật khẩu</p>
+          <button onclick="logout()">Đăng xuất</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOP -->
+  <div class="attendance-top">
+    <div class="left">
+      <span class="back-btn" onclick="goBack()">← Quay lại</span>
+    </div>
+
+    <div class="center">
+      <h2>IELTS PREFOUNDATION</h2>
+      <p>Tối 3-5-7 / 28/03/2026 / 19:45 - 21:45</p>
+      <p>Số lượng: 21 | Nhận diện: 19</p>
+    </div>
+
+    <div class="right">
+      <!-- SEARCH -->
+      <input type="text" id="searchStudent" placeholder="Tìm kiếm học viên...">
+    </div>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-box">
+    <table>
+      <thead>
+        <tr>
+          <th>Học viên</th>
+          <th>Trạng thái hiện tại</th>
+          <th>Điều chỉnh</th>
+          <th>Ghi chú</th>
+          <th>Ảnh chụp</th>
+        </tr>
+      </thead>
+      <tbody id="studentTable"></tbody>
+    </table>
+  </div>
+
+  <!-- BUTTON -->
+  <div class="submit-box">
+    <button class="btn-save" onclick="saveChanges()">Lưu thay đổi</button>
+    <button class="btn-export" onclick="exportExcel()">Xuất Excel (.xlsx)</button>
+  </div>
+
+  <!-- SNAPSHOT -->
+  <div class="snapshot-popup" id="snapshotPopup">
+    <div class="snapshot-content">
+      <span class="close-btn" onclick="closeSnapshot()">×</span>
+      <div class="snapshot-top">
+        <img id="snapshotImg" src="https://via.placeholder.com/120">
+        <div class="student-info">
+          <p id="studentName"></p>
+          <p>Status: <span id="statusText"></span></p>
+        </div>
+      </div>
+
+      <div class="snapshot-section">
+        <table class="snapshot-table">
+          <tbody id="snapshotTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ZOOM -->
+  <div class="zoom-overlay" id="zoomOverlay" onclick="closeZoom()">
+    <img id="zoomImg">
+  </div>
+  <!-- LOGOUT CONFIRM POPUP -->
+  <div id="logoutPopup" class="logout-overlay">
+    <div class="logout-box">
+      <h2>Đăng xuất</h2>
+      <p>Xác nhận đăng xuất khỏi hệ thống?</p>
+
+      <div class="logout-actions">
+        <button class="btn-cancel" onclick="closeLogout()">Hủy</button>
+        <button class="btn-confirm" onclick="confirmLogout()">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+  <script src="js/cskh_attendance.js"></script>
+</body>
+
+</html>

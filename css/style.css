@@ -1,0 +1,187 @@
+/* ===== RESET ===== */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: #f5f7fa;
+  margin: 0;
+}
+
+/* ===== COMMON ===== */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 14px;
+}
+
+input {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 6px 10px;
+}
+
+/* ===== LOGIN ===== */
+.login-box {
+  width: 320px;
+  margin: 100px auto;
+  padding: 25px;
+  background: #fff;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.login-box input {
+  width: 100%;
+  margin: 10px 0;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 10px;
+  background: #0092FB;
+  color: #fff;
+}
+
+.login-box button:hover {
+  opacity: 0.9;
+}
+
+.error-text {
+  color: #E53935;
+  display: none;
+  font-size: 13px;
+}
+
+input.error {
+  border: 2px solid #EF9A9A;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: #0092FB;
+  color: #fff;
+  padding: 15px 25px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-icon {
+  font-size: 24px;
+}
+
+/* ===== AVATAR ===== */
+.avatar-box {
+  position: relative;
+}
+
+.avatar {
+  font-size: 28px;
+  cursor: pointer;
+}
+
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: 40px;
+  width: 220px;
+  background: #fff;
+  color: #000;
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+
+.dropdown p {
+  margin: 6px 0;
+  font-size: 14px;
+}
+
+.dropdown .link {
+  color: #0092FB;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.dropdown button {
+  width: 100%;
+  margin-top: 10px;
+  background: #0092FB;
+  color: #fff;
+  padding: 8px;
+}
+
+/* ===== TABLE ===== */
+.table-box {
+  margin: 20px;
+  background: #fff;
+  padding: 15px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  background: #f5f7fa;
+  text-align: left;
+}
+
+th, td {
+  padding: 12px;
+  border-bottom: 1px solid #ddd;
+}
+
+/* ===== POPUP ===== */
+.confirm-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  justify-content: center;
+  align-items: center;
+}
+
+.confirm-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  width: 380px;
+  text-align: center;
+}
+
+.confirm-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.btn-cancel {
+  flex: 1;
+  border: 1px solid #ccc;
+  background: #fff;
+}
+
+.btn-ok {
+  flex: 1;
+  background: #0092FB;
+  color: #fff;
+}

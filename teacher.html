@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Teacher</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="left">
+    <i class="fa-solid fa-user-check logo-icon"></i>
+    <div>
+      <h2>Smart Attendance</h2>
+      <p>Cơ sở: 103 -105 Hàm Nghi, Đà Nẵng</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="avatar-box" onclick="toggleMenu()">
+      <i class="fa-solid fa-user-circle avatar"></i>
+
+      <div class="dropdown" id="dropdownMenu">
+        <p id="userEmail"></p>
+        <p>Vai trò: Giáo viên</p>
+        <p class="link">Thay đổi mật khẩu</p>
+        <button onclick="logout()">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter">
+  <button data-filter="today">Hôm nay</button>
+  <button class="active" data-filter="all">Tất cả</button>
+
+  <div class="filter-item">
+    <button onclick="toggleStatusDropdown()">Trạng thái <i class="fa fa-chevron-down"></i></button>
+
+    <div class="dropdown-filter" id="statusDropdown">
+      <div class="option active" data-status="all">Tất cả trạng thái</div>
+      <div class="option" data-status="upcoming">Upcoming</div>
+      <div class="option" data-status="inprogress">In Progress</div>
+      <div class="option" data-status="pending">Pending</div>
+      <div class="option" data-status="completed">Completed</div>
+    </div>
+  </div>
+
+  <input type="date" id="fromDate">
+  <span>→</span>
+  <input type="date" id="toDate">
+
+  <button id="filterBtn">Lọc</button>
+  <button id="resetBtn">Reset</button>
+</div>
+
+<div class="table-box">
+  <table>
+    <thead>
+      <tr>
+        <th>Lớp học</th>
+        <th>Thứ</th>
+        <th>Ngày</th>
+        <th>Khung giờ</th>
+        <th>Trạng thái</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr data-status="upcoming">
+        <td><b>IELTS PREFOUNDATION</b><br>Tối 3-5-7</td>
+        <td>Thứ Ba</td>
+        <td>31/03/2026</td>
+        <td>19:45 - 21:45</td>
+        <td><span class="badge upcoming">Upcoming</span></td>
+        <td><button disabled>Chưa tới giờ</button></td>
+      </tr>
+
+      <tr data-status="inprogress">
+        <td><b>IELTS PRE</b><br>Sáng 3-5-7</td>
+        <td>Thứ Bảy</td>
+        <td>28/03/2026</td>
+        <td>09:45 - 11:45</td>
+        <td><span class="badge inprogress">In Progress</span></td>
+        <td><button disabled>Đang xử lý</button></td>
+      </tr>
+
+      <tr data-status="pending">
+        <td><b>IELTS PREFOUNDATION</b><br>Tối 3-5-7</td>
+        <td>Thứ Bảy</td>
+        <td>28/03/2026</td>
+        <td>19:45 - 21:45</td>
+        <td><span class="badge pending">Pending</span></td>
+        <td>
+          <button class="btn-attendance" onclick="goAttendance('edit')">Điểm danh</button>
+        </td>
+      </tr>
+
+      <tr data-status="completed">
+        <td><b>IELTS BASICS</b><br>Tối 2-4-6</td>
+        <td>Thứ Sáu</td>
+        <td>27/03/2026</td>
+        <td>19:45 - 21:45</td>
+        <td><span class="badge completed">Completed</span></td>
+        <td>
+          <button class="btn-view" onclick="goAttendance('view')">Xem lại</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- LOGOUT POPUP -->
+<div class="confirm-popup" id="confirmPopup">
+  <div class="confirm-box">
+    <h3>Đăng xuất</h3>
+    <p>Xác nhận đăng xuất khỏi hệ thống?</p>
+
+    <div class="confirm-actions">
+      <button class="btn-cancel" onclick="closePopup()">Hủy</button>
+      <button class="btn-ok" onclick="confirmLogout()">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/teacher.js"></script>
+</body>
+</html>

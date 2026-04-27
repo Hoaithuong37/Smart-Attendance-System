@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Attendance</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/teacher.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="left">
+    <i class="fa-solid fa-user-check logo-icon"></i>
+    <div>
+      <h2>Smart Attendance</h2>
+      <p>Cơ sở: 103 -105 Hàm Nghi, Đà Nẵng</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="avatar-box" onclick="toggleMenu()">
+      <i class="fa-solid fa-user-circle avatar"></i>
+      <div class="dropdown" id="dropdownMenu">
+        <p id="userEmail"></p>
+        <p>Vai trò: Giáo viên</p>
+        <p class="link">Thay đổi mật khẩu</p>
+        <button onclick="logout()">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOP -->
+<div class="attendance-top">
+  <div class="back" onclick="goBack()">← Quay lại</div>
+
+  <div class="center">
+    <h2>IELTS PREFOUNDATION</h2>
+    <p>Tối 3-5-7 / 28/03/2026 / 19:45-21:45</p>
+    <small>Số lượng: 21 | Nhận diện: 19</small>
+  </div>
+
+  <div class="right">
+    <input type="text" id="searchInput" placeholder="Tìm kiếm học viên...">
+  </div>
+</div>
+
+<!-- TABLE -->
+<div class="table-box attendance-box">
+  <table>
+    <thead>
+      <tr>
+        <th>Học viên</th>
+        <th>Nhãn tự động</th>
+        <th>Xác nhận</th>
+        <th>Ghi chú</th>
+        <th>Ảnh chụp</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable"></tbody>
+  </table>
+
+  <!-- BUTTON nằm trong box -->
+  <div class="submit-box">
+    <button onclick="submitAttendance()">Xác nhận điểm danh</button>
+  </div>
+</div>
+
+<p id="emptyMessage" style="display:none; text-align:center; color:#888;">
+  Không tìm thấy học viên phù hợp!
+</p>
+
+<!-- SNAPSHOT (chỉ sửa layout Status) -->
+<div id="snapshotPopup" class="snapshot-popup">
+  <div class="snapshot-content" onclick="event.stopPropagation()">
+    <span class="close-btn" onclick="closeSnapshot()">×</span>
+
+    <div class="snapshot-top">
+      <img id="bestImage" src="https://via.placeholder.com/150" alt="Student Photo">
+      <div class="snapshot-info">
+        <h3 id="studentName"></h3>
+        <!-- CHỈ SỬA ĐƯỜNG NÀY: thêm "Status:" -->
+        <p>Status: <span id="statusText" class="badge green">on_time</span></p>
+        <p id="confidenceText"></p>
+      </div>
+    </div>
+
+    <div class="snapshot-section" id="snapshotTable">
+      <!-- Các group check-in / mid-session / check-out sẽ render bằng JS -->
+    </div>
+  </div>
+</div>
+
+<div id="zoomOverlay" class="zoom-overlay" onclick="closeZoom()">
+  <img id="zoomImg">
+</div>
+
+<!-- CONFIRM -->
+<div id="confirmPopup" class="confirm-popup">
+  <div class="confirm-box" onclick="event.stopPropagation()">
+    <h3>Xác nhận điểm danh</h3>
+    <p>Hoàn tất điểm danh cho buổi học này</p>
+
+    <div class="confirm-actions">
+      <button class="btn-cancel" onclick="closeConfirm()">Hủy</button>
+      <button class="btn-ok" onclick="confirmSubmit()">Đồng ý</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<!-- LOGOUT -->
+<div class="confirm-popup" id="logoutPopup">
+  <div class="confirm-box">
+    <h3>Đăng xuất</h3>
+    <p>Xác nhận đăng xuất khỏi hệ thống?</p>
+
+    <div class="confirm-actions">
+      <button class="btn-cancel" onclick="closeLogout()">Hủy</button>
+      <button class="btn-ok" onclick="confirmLogout()">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/teacher_attendance.js"></script>
+</body>
+</html>

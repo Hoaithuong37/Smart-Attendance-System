@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>Smart Attendance</h2>
+
+    <input type="text" id="username" placeholder="Email hoặc tên người dùng">
+    <input type="password" id="password" placeholder="Mật khẩu">
+
+    <!-- báo lỗi -->
+    <p id="errorMsg" class="error-text">
+      Tên đăng nhập hoặc mật khẩu không đúng!
+    </p>
+
+    <button onclick="login()">Đăng nhập</button>
+  </div>
+
+  <!-- nối JS -->
+  <script src="js/auth.js"></script>
+</body>
+</html>

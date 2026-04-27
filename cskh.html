@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>CSKH</title>
+
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/cskh.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="left">
+    <i class="fa-solid fa-user-check logo-icon"></i>
+    <div>
+      <h2>Smart Attendance</h2>
+      <p>Cơ sở: 103 -105 Hàm Nghi, Đà Nẵng</p>
+    </div>
+  </div>
+
+  <div class="right">
+    <div class="avatar-box" onclick="toggleMenu()">
+      <i class="fa-solid fa-user-circle avatar"></i>
+
+      <div class="dropdown" id="dropdownMenu">
+        <p id="userEmail"></p>
+        <p>Vai trò: CSKH</p>
+        <p class="link">Thay đổi mật khẩu</p>
+        <button onclick="logout(event)">Đăng xuất</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter cskh-filter">
+  <div class="left-filter">
+    <button data-filter="today">Hôm nay</button>
+    <button class="active" data-filter="all">Tất cả</button>
+
+    <input type="date" id="fromDate">
+    <span>→</span>
+    <input type="date" id="toDate">
+
+    <button id="filterBtn">Lọc</button>
+    <button id="resetBtn">Reset</button>
+  </div>
+
+  <div class="right-filter">
+    <input type="text" id="searchClass" placeholder="Tìm kiếm lớp học...">
+  </div>
+</div>
+
+<!-- TABLE (GIỮ NGUYÊN NHƯ ẢNH) -->
+<div class="table-box">
+  <table>
+    <thead>
+      <tr>
+        <th>Lớp học</th>
+        <th>Giáo viên</th>
+        <th>Ngày</th>
+        <th>Khung giờ</th>
+        <th>Sĩ số</th>
+        <th>Hành động</th>
+      </tr>
+    </thead>
+
+    <tbody id="classTable">
+
+      <tr data-date="28/03/2026">
+        <td><b>IELTS PREFOUNDATION</b><br>Tối 3-5-7</td>
+        <td>Phạm Ngọc Ánh</td>
+        <td>28/03/2026</td>
+        <td>19:45 - 21:45</td>
+        <td>21</td>
+        <td><button onclick="goDetail()">Xem</button></td>
+      </tr>
+
+      <tr data-date="28/03/2026">
+        <td><b>IELTS FOUNDATION</b><br>Tối 3-5-7</td>
+        <td>Trần Duy Minh</td>
+        <td>28/03/2026</td>
+        <td>19:45 - 21:45</td>
+        <td>18</td>
+        <td><button>Xem</button></td>
+      </tr>
+
+      <tr data-date="27/03/2026">
+        <td><b>IELTS PRE</b><br>Sáng 2-4-6</td>
+        <td>Phan Văn Đức</td>
+        <td>27/03/2026</td>
+        <td>9:45 - 11:45</td>
+        <td>19</td>
+        <td><button>Xem</button></td>
+      </tr>
+
+      <tr data-date="27/03/2026">
+        <td><b>IELTS BASICS</b><br>Tối 2-4-6</td>
+        <td>Nguyễn Nhật Luân</td>
+        <td>27/03/2026</td>
+        <td>19:45 - 21:45</td>
+        <td>20</td>
+        <td><button>Xem</button></td>
+      </tr>
+
+    </tbody>
+  </table>
+</div>
+
+<p id="emptyMessage" style="display:none; text-align:center; color:#888;">
+  Không tìm thấy lớp học phù hợp!
+</p>
+<!-- LOGOUT POPUP -->
+<div class="confirm-popup" id="logoutPopup">
+  <div class="confirm-box">
+    <h3>Đăng xuất</h3>
+    <p>Xác nhận đăng xuất khỏi hệ thống?</p>
+
+    <div class="confirm-actions">
+      <button class="btn-cancel" onclick="closeLogout()">Hủy</button>
+      <button class="btn-ok" onclick="confirmLogout()">Đăng xuất</button>
+    </div>
+  </div>
+</div>
+<script src="js/cskh.js"></script>
+</body>
+</html>

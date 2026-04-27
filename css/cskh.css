@@ -1,0 +1,304 @@
+/* ===== FILTER ===== */
+.cskh-filter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px;
+}
+
+.left-filter {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.right-filter input {
+  width: 260px;
+  height: 36px;
+}
+
+.cskh-filter button {
+  height: 36px;
+  background: #fff;
+  border: 1px solid #ccc;
+}
+
+.cskh-filter button.active,
+#filterBtn.active {
+  background: #0092FB;
+  color: #fff;
+}
+
+/* ===== TABLE ===== */
+.table-box td button {
+  background: #0092FB;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+}
+
+/* highlight hôm nay */
+.today-row {
+  background: #d1ecf1;
+}
+
+/* ===== HEADER SEARCH ===== */
+.header .right {
+  display: flex;
+  flex-direction: column; /* Đảm bảo các phần tử xếp theo chiều dọc */
+  justify-content: flex-end;
+  align-items: flex-end;  /* Căn phải */
+  width: 100%;            /* Đảm bảo nó chiếm hết chiều rộng */
+}
+
+.header .right input {
+  margin-top: 10px;  /* Khoảng cách phía trên */
+  padding: 6px 10px;
+  border-radius: 6px;
+  width: 180px;      /* Điều chỉnh chiều rộng cho phù hợp */
+}
+
+/* ===== NOTIFY ===== */
+.notify {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #2ecc71;
+  color: #fff;
+  padding: 8px 16px;
+  border-radius: 8px;
+  display: none;
+}
+
+/* ===== ATTENDANCE LAYOUT ===== */
+.attendance-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+.attendance-top .left {
+  width: 150px;
+}
+
+.attendance-top .center {
+  text-align: center;
+  flex: 1;
+}
+
+.attendance-top .right {
+  width: 150px;
+}
+
+.back-btn {
+  cursor: pointer;
+  font-weight: 500;
+}
+
+.back-btn:hover {
+  color: #0092FB;
+}
+
+/* ===== BUTTON ===== */
+.submit-box {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 20px;
+}
+
+.btn-save {
+  background: #0092FB;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+.btn-export {
+  background: #28a745;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 10px;
+}
+
+/* ===== ROW STATE ===== */
+.changed {
+  background: #fff3cd;
+}
+
+.saved {
+  background: #d4edda;
+}
+
+/* ===== SNAPSHOT ===== */
+.snapshot-top {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.snapshot-top img {
+  width: 120px;
+  border-radius: 12px;
+}
+
+.snapshot-section {
+  margin-top: 20px;
+}
+
+.section-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ===== SNAPSHOT POPUP CHUẨN (GIỐNG TEACHER) ===== */
+.snapshot-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.snapshot-popup.active {
+  display: flex;
+}
+
+.snapshot-content {
+  background: #fff;
+  width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+}
+
+/* ===== BADGE CHUẨN (KHÔNG ẢNH HƯỞNG NÚT) ===== */
+.badge-student {
+  display: inline-block;
+  padding: 6px 12px;       /* Tạo khoảng thở */
+  border-radius: 999px;    /* Bo tròn đẹp */
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+/* màu */
+.badge-student.on_time {
+  background: #2ecc71;
+  color: #fff;
+}
+
+.badge-student.late {
+  background: #f39c12;
+  color: #fff;
+}
+
+.badge-student.early_leave {
+  background: #8e44ad;
+  color: #fff;
+}
+
+.badge-student.absent {
+  background: #e74c3c;
+  color: #fff;
+}
+/* ===== LOGOUT POPUP ===== */
+.logout-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.3);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 99999;
+}
+
+.logout-box {
+  background: #fff;
+  width: 500px;
+  padding: 30px;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.logout-box h2 {
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.logout-box p {
+  font-size: 18px;
+  margin-bottom: 25px;
+}
+
+.logout-actions {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.btn-cancel {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  background: #f5f5f5;
+  cursor: pointer;
+}
+
+.btn-confirm {
+  flex: 1;
+  padding: 10px;
+  border-radius: 10px;
+  border: none;
+  background: #4da3df;
+  color: white;
+  cursor: pointer;
+}
+/* ===== CLOSE BUTTON SNAPSHOT ===== */
+.close-btn {
+  font-size: 26px;
+  font-weight: bold;
+  cursor: pointer;
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
+.close-btn:hover {
+  color: red;
+}
+/* ===== ZOOM IMAGE FIX ===== */
+.zoom-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: rgba(0, 0, 0, 0.7);
+  z-index: 10000;
+
+  justify-content: center;
+  align-items: center;
+}
+
+.zoom-overlay img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 12px;
+}

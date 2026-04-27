@@ -1,0 +1,377 @@
+/* ===== FILTER ===== */
+.filter {
+  margin: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.filter button {
+  height: 36px;
+  background: #fff;
+  border: 1px solid #ddd;
+}
+
+.filter button.active {
+  background: #0092FB;
+  color: #fff;
+}
+
+.filter input[type="date"] {
+  height: 36px;
+  width: 160px;
+}
+
+#filterBtn {
+  background: #ddd;
+}
+
+#filterBtn.active {
+  background: #0092FB;
+  color: #fff;
+}
+
+#resetBtn {
+  background: #eee;
+}
+
+/* ===== DROPDOWN FILTER ===== */
+.filter-item {
+  position: relative;
+}
+
+.dropdown-filter {
+  display: none;
+  position: absolute;
+  top: 42px;
+  left: 0;
+  width: 180px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 100;
+}
+
+.dropdown-filter .option {
+  padding: 10px;
+  cursor: pointer;
+}
+
+.dropdown-filter .option:hover {
+  background: #f5f7fa;
+}
+
+.dropdown-filter .option.active {
+  background: #0092FB;
+  color: #fff;
+}
+
+/* ===== BADGE ===== */
+.badge {
+  padding: 5px 10px;
+  border-radius: 10px;
+  color: #fff;
+  font-size: 13px;
+}
+
+.badge.upcoming { background: #f39c12; }
+.badge.pending { background: #3498db; }
+.badge.inprogress { background: #6366f1; }
+.badge.completed { background: #95a5a6; }
+
+/* ===== ROW ===== */
+tr[data-status="upcoming"] { background: #fff3cd; }
+tr[data-status="pending"] { background: #d1ecf1; }
+tr[data-status="inprogress"] { background: #e0e7ff; }
+tr[data-status="completed"] { background: #f8f9fa; }
+
+/* ===== BUTTON ===== */
+.table-box button {
+  background: #0092FB;
+  color: #fff;
+}
+
+.table-box button:disabled {
+  background: #dcdcdc;
+  color: #666;
+}
+
+.btn-attendance {
+  background: #0092FB;
+  color: #fff;
+}
+
+.btn-view {
+  background: #6c757d;
+  color: #fff;
+}
+
+/* ===== ATTENDANCE ===== */
+.attendance-top {
+  display: flex;
+  justify-content: space-between;
+  margin: 20px;
+}
+
+.badge.on_time { background: #2ecc71; }
+.badge.late { background: #f39c12; }
+.badge.early_leave { background: #8e44ad; }
+.badge.absent { background: #e74c3c; }
+
+.select-box { padding: 6px; }
+.note-input { width: 120px; }
+
+.camera-btn {
+  background: #ddd;
+}
+
+.submit-box {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 15px;
+}
+
+.submit-box button {
+  background: #0092FB;
+  color: #fff;
+}
+
+/* ===== STATE ===== */
+.editing-row { background: #fff3cd; }
+.submitted-row { background: #d4edda; }
+
+.readonly-mode select,
+.readonly-mode input {
+  pointer-events: none;
+  background: #eee;
+}
+
+/* ===== SNAPSHOT ===== */
+.snapshot-popup {
+  display: none;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+}
+
+.snapshot-content {
+  background: #fff;
+  width: 700px;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.star {
+  color: gold;
+}
+/* ===== SNAPSHOT POPUP ===== */
+.snapshot-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 999;
+}
+
+.snapshot-content {
+  background: #fff;
+  width: 700px;
+  border-radius: 16px;
+  padding: 20px;
+  position: relative;
+}
+
+/* ===== SNAPSHOT TOP ===== */
+.snapshot-top {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.snapshot-top img {
+  width: 120px;
+  border-radius: 12px;
+}
+
+/* ===== CLOSE BUTTON ===== */
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* ===== SNAPSHOT TABLE ===== */
+.snapshot-table img {
+  width: 50px;
+  cursor: pointer;
+}
+
+/* ===== SNAPSHOT CLEAN ===== */
+.snapshot-content {
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.snapshot-table tr:hover {
+  background: #f5f7fa;
+}
+
+.highlight-conf {
+  font-weight: bold;
+  color: #0092FB;
+}
+
+/* ===== SNAPSHOT UI CHUẨN ===== */
+.snapshot-content {
+  width: 750px;
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.snapshot-section {
+  margin-top: 20px;
+}
+
+.section-title {
+  font-weight: bold;
+  margin-bottom: 10px;
+  font-size: 15px;
+}
+
+.snapshot-section table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.snapshot-section th {
+  border-bottom: 2px solid #333;
+  text-align: left;
+  padding: 8px;
+}
+
+.snapshot-section td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.snapshot-section img {
+  width: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.star {
+  color: gold;
+  margin-left: 5px;
+}
+
+/* ===== SNAPSHOT FIX (LAYOUT CHUẨN NHẤT) ===== */
+.snapshot-content {
+  width: 700px;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  padding: 20px;
+  border-radius: 16px;
+  background: #fff;
+  position: relative;
+}
+
+.snapshot-top img {
+  width: 150px;
+  height: 150px;
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+.snapshot-top div {
+  flex: 1;
+}
+
+#studentName {
+  font-size: 20px;
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+#statusText {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* ===== TABLE LOG ===== */
+.snapshot-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.snapshot-table th {
+  text-align: left;
+  border-bottom: 2px solid #333;
+  padding: 8px;
+}
+
+.snapshot-table td {
+  padding: 8px;
+  border-bottom: 1px solid #ddd;
+}
+
+.snapshot-table img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ===== GROUP ===== */
+.group-row td {
+  font-weight: bold;
+  padding-top: 12px;
+  padding-bottom: 4px;
+}
+
+/* ===== ZOOM ===== */
+.zoom-overlay {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: rgba(0,0,0,0.7);
+  justify-content:center;
+  align-items:center;
+  z-index:1000;
+}
+
+.zoom-overlay img {
+  width: 300px;
+  border-radius: 10px;
+}
+.submitted-btn {
+    background-color: #ccc; /* Màu xám */
+    color: #fff; /* Màu chữ trắng */
+    cursor: not-allowed; /* Hiển thị cursor không thể click */
+    pointer-events: none; /* Vô hiệu hóa click */
+}
+
+.submitted-btn:hover {
+    background-color: #ccc; /* Giữ màu xám khi hover */
+}
